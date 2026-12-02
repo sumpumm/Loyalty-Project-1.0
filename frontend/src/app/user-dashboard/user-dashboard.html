@@ -1,0 +1,38 @@
+<header class="top">
+  <span class="logo">Stackd</span>
+  <button type="button" class="ghost" (click)="logout()">Log out</button>
+</header>
+
+<main class="wrap">
+  <h1>Hi, {{ firstName }}</h1>
+  <p class="sub">Your wallet</p>
+
+  <section class="stats" aria-label="Summary">
+    <div>
+      <strong>{{ cards.length }}</strong>
+      <span>Cards</span>
+    </div>
+    <div>
+      <strong>{{ readyRewards }}</strong>
+      <span>Rewards ready</span>
+    </div>
+  </section>
+
+  <label for="search" class="sr-only">Search cards</label>
+  <input id="search" type="search" placeholder="Search your cards" (input)="onSearch($event)" />
+
+  <section class="cards" aria-label="Loyalty cards">
+    @for (card of filteredCards; track card.id) {
+      <article class="card" [style.background]="card.color">
+        <h2>{{ card.business }}</h2>
+        <p>{{ card.balance }} / {{ card.goal }} {{ card.type }}</p>
+        <div class="bar"><span [style.width.%]="progress(card)"></span></div>
+        @if (card.balance >= card.goal) {
+          <strong class="ready">Reward ready!</strong>
+        }
+      </article>
+    } @empty {
+      <p class="empty">No cards found.</p>
+    }
+  </section>
+</main>

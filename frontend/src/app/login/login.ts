@@ -1,7 +1,7 @@
 import { Component} from '@angular/core';
 import { FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { LoginService } from './login.service';
-import { RouterLink } from '@angular/router';
+import { RouterLink, Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -12,7 +12,7 @@ import { RouterLink } from '@angular/router';
 export class Login {
   readonly form : FormGroup;
   
-  constructor( private fb: NonNullableFormBuilder,private _loginService:LoginService){
+  constructor( private router: Router,private fb: NonNullableFormBuilder,private _loginService:LoginService){
     this.form = this.fb.group({
       email:['',[Validators.required]],
       password:['',[Validators.required]],
@@ -29,8 +29,11 @@ export class Login {
     }
     let formValue = this.form.value;
     this._loginService.login(formValue).subscribe(
-      response => console.log('success', response),
+      response => {console.log('success', response);
+        this.router.navigate(['/dashboard']);
+      },
       error => console.log('error',error)
     );
+    
   }
 }
