@@ -1,6 +1,7 @@
 const express = require('express');
 const dns = require('dns');
 const {connectMongoDb} = require('./conn/connection');
+const cookieParser = require('cookie-parser');
 
 //routes
 const userAuthRoute = require('./routes/userAuth');
@@ -18,8 +19,9 @@ dns.setServers([
 connectMongoDb();
 
 //middlewares
-app.use(cors({ origin: 'http://localhost:4200' }));
+app.use(cors({ origin: 'http://localhost:4200', credentials: true,}));
 app.use(express.json());
+app.use(cookieParser()); 
 app.use(express.urlencoded({extended: false}));
 
 app.use('/user',userAuthRoute);
