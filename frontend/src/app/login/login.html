@@ -6,9 +6,9 @@
     <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
       <label for="email">Email</label>
       <input id="email" type="email" formControlName="email" autocomplete="email" />
-      @if (form.controls.email.touched && form.controls.email.invalid) {
+      @if (isInvalid('email')) {
         <p class="error" role="alert">
-          {{ form.controls.email.hasError('required') ? 'Enter your email.' : 'Enter a valid email.' }}
+          Enter email
         </p>
       }
 
@@ -16,15 +16,12 @@
       <div class="password">
         <input
           id="password"
-          [type]="showPassword() ? 'text' : 'password'"
+          type="password"
           formControlName="password"
           autocomplete="current-password"
         />
-        <button type="button" class="toggle" (click)="showPassword.set(!showPassword())">
-          {{ showPassword() ? 'Hide' : 'Show' }}
-        </button>
       </div>
-      @if (form.controls.password.touched && form.controls.password.invalid) {
+      @if (isInvalid('password')) {
         <p class="error" role="alert">Enter your password.</p>
       }
 

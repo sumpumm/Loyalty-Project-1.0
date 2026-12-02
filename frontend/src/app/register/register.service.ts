@@ -3,7 +3,7 @@ import {Injectable} from '@angular/core';
 
 @Injectable({ providedIn: 'root' })
 export class RegisterService {
-    private _url = 'http://localhost:8000/auth/signup';
+    private _url = 'http://localhost:8000/user/signup';
 
     constructor(private _http: HttpClient){
 

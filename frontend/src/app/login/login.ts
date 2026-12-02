@@ -1,5 +1,6 @@
-import { Component, inject, signal } from '@angular/core';
-import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component} from '@angular/core';
+import { FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { LoginService } from './login.service';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -9,19 +10,27 @@ import { RouterLink } from '@angular/router';
   styleUrl: './login.css',
 })
 export class Login {
-  private readonly fb = inject(NonNullableFormBuilder);
-
-  readonly showPassword = signal(false);
-
-  readonly form = this.fb.group({
-    email: ['', [Validators.required, Validators.email]],
-    password: ['', Validators.required],
-  });
-
+  readonly form : FormGroup;
+  
+  constructor( private fb: NonNullableFormBuilder,private _loginService:LoginService){
+    this.form = this.fb.group({
+      email:['',[Validators.required]],
+      password:['',[Validators.required]],
+    });
+  }
+  isInvalid(name: 'email' | 'password'):boolean{
+    const control = this.form.controls[name];
+    return control.touched && control.invalid;
+  }
   onSubmit(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
+    let formValue = this.form.value;
+    this._loginService.login(formValue).subscribe(
+      response => console.log('success', response),
+      error => console.log('error',error)
+    );
   }
 }

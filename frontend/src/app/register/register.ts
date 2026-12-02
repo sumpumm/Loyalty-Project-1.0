@@ -40,6 +40,5 @@ export class Register {
       response => console.log('success', response),
       error => console.log('error',error)
     );
-    console.log(formValue);
   }
 }

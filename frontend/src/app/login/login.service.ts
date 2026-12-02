@@ -1,4 +1,12 @@
-import { Service } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Injectable} from '@angular/core';
 
-@Service()
-export class LoginService {}
+@Injectable({ providedIn: 'root' })
+export class LoginService {
+    private _url = 'http://localhost:8000/user/login';
+    constructor(private _http: HttpClient){}
+
+    login(userData: object){
+        return this._http.post<any>(this._url,userData);
+    }
+}
