@@ -1,0 +1,61 @@
+<header class="nav wrap">
+  <a class="logo" routerLink="/">{{ brand }}</a>
+  <nav aria-label="Main">
+    <a routerLink="/" fragment="how">How it works</a>
+    <a routerLink="/" fragment="business">For business</a>
+    <a class="btn small ghost" routerLink="/login">Log in</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div>
+      <h1>Every loyalty card, one wallet.</h1>
+      <p class="lead">Keep your coffee stamps, store points and memberships on your phone, and leave the plastic at home.</p>
+      <div class="actions">
+        <a class="btn" routerLink="/register" [queryParams]="{ type: 'customer' }">Get your wallet</a>
+        <a class="btn ghost" routerLink="/register" [queryParams]="{ type: 'business' }">Register a business</a>
+      </div>
+    </div>
+    <ul class="stack" aria-label="Example loyalty cards">
+      @for (card of cards; track card.shop) {
+        <li [style.background]="card.color">
+          <strong>{{ card.shop }}</strong>
+          <span>{{ card.note }}</span>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section id="how" class="wrap section">
+    <h2>How it works</h2>
+    <div class="toggle" role="group" aria-label="Choose audience">
+      <button type="button" [attr.aria-pressed]="audience() === 'customer'" (click)="audience.set('customer')">For customers</button>
+      <button type="button" [attr.aria-pressed]="audience() === 'business'" (click)="audience.set('business')">For businesses</button>
+    </div>
+    <ol class="steps">
+      @for (step of steps[audience()]; track step.title) {
+        <li><h3>{{ step.title }}</h3><p>{{ step.text }}</p></li>
+      }
+    </ol>
+  </section>
+
+  <section class="wrap section">
+    <h2>Why go digital</h2>
+    <div class="features">
+      @for (f of features; track f.title) {
+        <article><h3>{{ f.title }}</h3><p>{{ f.text }}</p></article>
+      }
+    </div>
+  </section>
+
+  <section id="business" class="band">
+    <div class="wrap">
+      <h2>Run a shop? Put your card in their pocket.</h2>
+      <p>Offer a digital loyalty card your regulars won't leave at home.</p>
+      <a class="btn light" routerLink="/register" [queryParams]="{ type: 'business' }">Register your business</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">© {{ year }} {{ brand }}</footer>
