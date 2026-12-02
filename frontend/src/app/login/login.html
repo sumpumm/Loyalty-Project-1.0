@@ -1,0 +1,36 @@
+<main class="page">
+  <div class="card">
+    <a class="logo" routerLink="/">Stackd</a>
+    <h1>Log in</h1>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" autocomplete="email" />
+      @if (form.controls.email.touched && form.controls.email.invalid) {
+        <p class="error" role="alert">
+          {{ form.controls.email.hasError('required') ? 'Enter your email.' : 'Enter a valid email.' }}
+        </p>
+      }
+
+      <label for="password">Password</label>
+      <div class="password">
+        <input
+          id="password"
+          [type]="showPassword() ? 'text' : 'password'"
+          formControlName="password"
+          autocomplete="current-password"
+        />
+        <button type="button" class="toggle" (click)="showPassword.set(!showPassword())">
+          {{ showPassword() ? 'Hide' : 'Show' }}
+        </button>
+      </div>
+      @if (form.controls.password.touched && form.controls.password.invalid) {
+        <p class="error" role="alert">Enter your password.</p>
+      }
+
+      <button type="submit" class="submit">Log in</button>
+    </form>
+
+    <p class="signup">New here? <a routerLink="/register">Create an account</a></p>
+  </div>
+</main>

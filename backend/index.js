@@ -6,6 +6,7 @@ const {connectMongoDb} = require('./conn/connection');
 const userAuthRoute = require('./routes/userAuth');
 const businessAuthRoute = require('./routes/businessAuth');
 
+const cors = require('cors');
 const app = express();
 const PORT = 8000;
 
@@ -17,6 +18,7 @@ dns.setServers([
 connectMongoDb();
 
 //middlewares
+app.use(cors({ origin: 'http://localhost:4200' }));
 app.use(express.json());
 app.use(express.urlencoded({extended: false}));
 
